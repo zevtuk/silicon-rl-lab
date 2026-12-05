@@ -1,0 +1,7 @@
+id: rtl-002-prio
+name: 8-input priority encoder
+kind: rtl
+difficulty: easy
+tags: [combinational, encoder]
+top_module: prio8
+timeout_s: 20

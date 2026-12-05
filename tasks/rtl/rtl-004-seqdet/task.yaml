@@ -1,0 +1,7 @@
+id: rtl-004-seqdet
+name: overlapping 1011 sequence detector
+kind: rtl
+difficulty: medium
+tags: [sequential, fsm]
+top_module: seqdet
+timeout_s: 20

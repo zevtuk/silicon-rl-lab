@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# EDA output
+obj_dir/
+*.vcd
+*.fst
+*.lxt
+*.out
+*.log
+work/
+runs/
+samples/
+*.sby/
+job_*/
+job/

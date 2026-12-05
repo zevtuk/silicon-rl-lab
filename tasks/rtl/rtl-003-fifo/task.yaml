@@ -1,0 +1,7 @@
+id: rtl-003-fifo
+name: 8-deep synchronous FIFO
+kind: rtl
+difficulty: medium
+tags: [sequential, fifo, memory]
+top_module: fifo8
+timeout_s: 30

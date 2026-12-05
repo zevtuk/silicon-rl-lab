@@ -1,0 +1,7 @@
+id: rtl-001-adder
+name: 4-bit adder with carry
+kind: rtl
+difficulty: easy
+tags: [combinational, arithmetic]
+top_module: adder4
+timeout_s: 20

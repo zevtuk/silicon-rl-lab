@@ -1,0 +1,23 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 20
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc
+
+[script]
+read -formal -sv design.sv
+read -formal -sv props.sv
+read -formal -sv formal_top.sv
+prep -top formal_top
+
+[files]
+design.sv
+props.sv
+formal_top.sv

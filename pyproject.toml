@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "silicon-rl-lab"
+version = "0.1.0"
+description = "RL environments and evaluations for agentic RTL, formal verification, and timing closure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.6",
+  "PyYAML>=6.0",
+  "typer>=0.12",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-timeout>=2.2",
+]
+ml = [
+  "torch>=2.1",
+  "transformers>=4.40",
+  "datasets>=2.18",
+  "accelerate>=0.30",
+  "peft>=0.10",
+  "trl>=0.9",
+]
+
+[project.scripts]
+srl = "srl.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/srl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

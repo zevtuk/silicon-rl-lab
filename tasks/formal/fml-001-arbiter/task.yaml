@@ -1,0 +1,10 @@
+id: fml-001-arbiter
+name: Two-client arbiter safety properties
+kind: formal
+difficulty: medium
+tags: [formal, sva, arbitration]
+top_module: formal_top
+timeout_s: 180
+testbench: null
+reference: null
+sby_job: job.sby

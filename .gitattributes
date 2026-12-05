@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+*.sv text eol=lf
+*.sby text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
