@@ -49,8 +49,9 @@ srl formal fml-001-arbiter
 | `src/srl/cli.py` | `srl list / prompt / check / eval / formal` |
 | `tasks/rtl/` | RTL generation tasks with self-checking testbenches |
 | `tasks/formal/` | SVA + SymbiYosys tasks |
-| `docs/` | 6-week plan, environment design, anti-reward-hacking, timing closure |
-| `scripts/` | Toolchain checks and WSL setup |
+| `mutants/` | One behavioral mutant per RTL task; `tests/test_mutants.py` proves each is killed |
+| `docs/` | 6-week plan, task suite, environment design, anti-reward-hacking, timing closure |
+| `scripts/` | Toolchain checks, WSL setup, and the latency bench |
 
 ## Task format
 
@@ -75,6 +76,11 @@ timeout_s: 20
 Testbench contract: drive the DUT, compare against a golden model, print `TEST_PASS`
 and `$finish` on success; call `$fatal(1, ...)` on failure. No delays in DUT code.
 
+Every task also ships one mutant under `mutants/<task-id>/`: a complete module with the
+same ports and one behavioral bug. `tests/test_mutants.py` requires each mutant to fail
+at runtime, not at compile time. See `docs/task_suite.md` for the full suite and latency
+table.
+
 ## Evaluation contract
 
 `srl eval` consumes JSONL:
@@ -90,6 +96,7 @@ It reports per-task solve counts and the unbiased pass@k estimator
 ## The plan
 
 - `docs/phase1_day_by_day.md` — 10 days, 8 h/day, Lab 1 (eval harness) + Lab 2 (agent)
+- `docs/task_suite.md` — the 10-task RTL suite, mutants, and measured latency
 - `docs/hardware.md` — what a 2080 Ti can and cannot do; cloud split
 - `docs/environment_design.md` — canonical env spec, reward hierarchy, telemetry
 - `docs/timing_closure_env.md` — the timing-closure environment and its anti-cheat rules

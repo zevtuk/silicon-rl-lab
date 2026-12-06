@@ -1,0 +1,7 @@
+id: rtl-008-gray
+name: 4-bit Gray-code counter
+kind: rtl
+difficulty: easy
+tags: [sequential, counter, gray-code]
+top_module: gray_counter
+timeout_s: 20

@@ -1,0 +1,7 @@
+id: rtl-010-stack
+name: 8-deep LIFO stack
+kind: rtl
+difficulty: medium
+tags: [sequential, memory, lifo]
+top_module: stack8
+timeout_s: 30

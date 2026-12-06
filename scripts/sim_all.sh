@@ -3,20 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-TASKS=(
-  "rtl-001-adder:tb"
-  "rtl-002-prio:tb"
-  "rtl-003-fifo:tb"
-  "rtl-004-seqdet:tb"
-)
-
 fail=0
-for entry in "${TASKS[@]}"; do
-  id="${entry%%:*}"
-  top="${entry##*:}"
-  dir="tasks/rtl/$id"
+for ref in tasks/rtl/*/ref.sv; do
+  dir="$(dirname "$ref")"
+  id="$(basename "$dir")"
   echo "== $id =="
-  iverilog -g2012 -s "$top" -o "/tmp/${id}.vvp" "$dir/ref.sv" "$dir/tb.sv"
+  iverilog -g2012 -s tb -o "/tmp/${id}.vvp" "$ref" "$dir/tb.sv"
   vvp "/tmp/${id}.vvp" | tee "/tmp/${id}.log"
   if grep -q "TEST_PASS" "/tmp/${id}.log"; then
     echo "PASS $id"

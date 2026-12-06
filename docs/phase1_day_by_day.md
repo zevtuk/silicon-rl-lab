@@ -9,7 +9,7 @@ Write something every day. A lab without a write-up is invisible.
 
 **Definition of done for Phase 1**
 
-- [ ] 10 RTL tasks with self-checking testbenches, plus 10 mutants that fail
+- [x] 10 RTL tasks with self-checking testbenches, plus 10 mutants that fail
 - [ ] `srl eval` produces pass@k with `n`, `k`, model, temperature, tool versions
 - [ ] One agent loop with tools, traces, and a 4-condition ablation
 - [ ] Two public write-ups (Lab 1 and Lab 2)
@@ -44,6 +44,9 @@ and `pytest` is green.
 | 17:30–18:00 | Update `docs/task_suite.md` with a difficulty/latency table |
 
 **Done when:** 10 references pass, 10 mutants fail, and no task takes > 10 s.
+
+**Status:** complete — 10/10 references pass, 10/10 mutants fail behaviorally, slowest
+task 0.063 s. See `docs/task_suite.md`.
 
 Why mutants matter: they are the cheapest proof that your verifier has teeth. A task
 whose testbench passes a broken design is worse than no task.

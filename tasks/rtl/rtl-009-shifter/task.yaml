@@ -1,0 +1,7 @@
+id: rtl-009-shifter
+name: 8-bit barrel shifter
+kind: rtl
+difficulty: easy
+tags: [combinational, datapath, shift]
+top_module: barrel_shifter
+timeout_s: 20

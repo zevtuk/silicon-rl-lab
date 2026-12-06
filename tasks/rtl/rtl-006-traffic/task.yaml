@@ -1,0 +1,7 @@
+id: rtl-006-traffic
+name: Traffic-light FSM with pedestrian request
+kind: rtl
+difficulty: medium
+tags: [sequential, fsm, control]
+top_module: traffic_fsm
+timeout_s: 30

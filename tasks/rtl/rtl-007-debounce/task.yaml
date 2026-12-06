@@ -1,0 +1,7 @@
+id: rtl-007-debounce
+name: 4-sample debouncer
+kind: rtl
+difficulty: medium
+tags: [sequential, filter, debounce]
+top_module: debounce
+timeout_s: 30

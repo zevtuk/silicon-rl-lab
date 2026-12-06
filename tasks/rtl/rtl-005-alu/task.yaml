@@ -1,0 +1,7 @@
+id: rtl-005-alu
+name: 8-bit ALU with zero flag
+kind: rtl
+difficulty: easy
+tags: [combinational, arithmetic, alu]
+top_module: alu8
+timeout_s: 20

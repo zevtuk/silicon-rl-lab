@@ -1,17 +1,18 @@
 import shutil
+from pathlib import Path
 
 import pytest
 
 from srl.runners.sim import simulate
-from srl.tasks.loader import get
+from srl.tasks.loader import discover
 
-TASKS = ["rtl-001-adder", "rtl-002-prio", "rtl-003-fifo", "rtl-004-seqdet"]
+ROOT = Path(__file__).resolve().parents[1]
+RTL_TASKS = [task for task in discover(ROOT / "tasks") if task.kind == "rtl"]
 
 
 @pytest.mark.skipif(shutil.which("iverilog") is None, reason="iverilog not installed")
-@pytest.mark.parametrize("task_id", TASKS)
-def test_reference_passes(task_id: str) -> None:
-    task = get(task_id)
+@pytest.mark.parametrize("task", RTL_TASKS, ids=[task.id for task in RTL_TASKS])
+def test_reference_passes(task) -> None:
     assert task.reference_path is not None
     assert task.testbench_path is not None
     result = simulate(
