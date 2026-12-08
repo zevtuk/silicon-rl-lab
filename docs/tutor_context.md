@@ -121,12 +121,13 @@ like the reference and can never be killed; that is not a test gap.
 
 `pytest` runs the lab's own tests. It is not training the model.
 
-The 27 tests:
+The 40 tests:
 
 - 10 reference tests: each reference passes its testbench.
-- 10 mutant tests: each mutant is killed at runtime.
+- 10 mutant tests: each mutant is killed behaviorally, not at compile time.
 - 1 coverage test: every RTL task has at least one mutant.
 - 6 unit tests: task loader and pass@k math.
+- 13 hardening tests: failure stages, cheat scan, cache, log truncation, deterministic JSON.
 
 A failing test means the lab is inconsistent, not that the model is bad.
 

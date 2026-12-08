@@ -44,7 +44,7 @@ cd ~/silicon-rl-lab
 source .venv/bin/activate
 export PATH="$HOME/opt/oss-cad-suite/bin:$PATH"
 
-python -m pytest -q                 # 27 tests: refs, mutants, loader, pass@k
+python -m pytest -q                 # 40 tests: refs, mutants, loader, pass@k, hardening
 python scripts/bench_tasks.py       # latency table above
 bash scripts/sim_all.sh             # every reference prints TEST_PASS
 ```
