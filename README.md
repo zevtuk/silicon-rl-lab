@@ -50,8 +50,8 @@ srl formal fml-001-arbiter
 | `tasks/rtl/` | RTL generation tasks with self-checking testbenches |
 | `tasks/formal/` | SVA + SymbiYosys tasks |
 | `mutants/` | One behavioral mutant per RTL task; `tests/test_mutants.py` proves each is killed |
-| `docs/` | 6-week plan, task suite, environment design, anti-reward-hacking, timing closure |
-| `scripts/` | Toolchain checks, WSL setup, and the latency bench |
+| `docs/` | 6-week plan, task suite, environment design, failure taxonomy, anti-reward-hacking |
+| `scripts/` | Toolchain checks, WSL setup, latency bench, and the Day 3 fuzz harness |
 
 ## Task format
 
@@ -80,6 +80,20 @@ Every task also ships one mutant under `mutants/<task-id>/`: a complete module w
 same ports and one behavioral bug. `tests/test_mutants.py` requires each mutant to fail
 at runtime, not at compile time. See `docs/task_suite.md` for the full suite and latency
 table.
+
+## Failure taxonomy and cache
+
+`ToolResult.stage` is a closed vocabulary: `pass`, `compile`, `compile-timeout`,
+`run-timeout`, `assert`, `wrong-output`, `run-fail`, `missing`, `cheat`, plus the
+environment/tool stages. A bad candidate is always a classified result, never a
+traceback. `python scripts/fuzz_harness.py` proves the five hostile cases: empty file,
+syntax error, infinite loop, `$display("TEST_PASS")` inside the DUT, and a missing
+file.
+
+Simulation results are cached under `~/.cache/srl/sim` by a hash of the RTL, the
+testbench, the top module, the timeout, and the exact `iverilog` / `vvp` / `verilator`
+versions. `srl check ... --json` emits a sorted, wall-clock-free report. The full
+design is in `docs/failure_taxonomy.md`.
 
 ## Evaluation contract
 

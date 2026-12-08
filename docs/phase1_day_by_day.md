@@ -65,6 +65,10 @@ whose testbench passes a broken design is worse than no task.
 **Done when:** the harness survives all five fuzz cases with a classified failure, never
 a crash.
 
+**Status:** complete — taxonomy in `src/srl/runners/sim.py`, content-hash cache,
+wall-clock normalization, fuzz suite in `scripts/fuzz_harness.py` and
+`tests/test_hardening.py`. See `docs/failure_taxonomy.md`.
+
 ### Day 4 — First real baseline
 
 | Time | Work |

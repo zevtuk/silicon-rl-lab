@@ -15,6 +15,7 @@ from .eval.harness import score_task, summarize
 from .runners.formal import run_sby
 from .runners.sim import check as run_check
 from .runners.sim import lint as run_lint
+from .runners.sim import tool_versions
 from .tasks.loader import discover, get
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Silicon RL lab")
@@ -58,17 +59,43 @@ def prompt(task_id: str) -> None:
 @app.command("check")
 def check_cmd(
     task_id: str = typer.Argument(..., help="Task id"),
-    rtl: Path = typer.Argument(..., exists=True, readable=True, help="Candidate .sv file"),
+    rtl: Path = typer.Argument(..., help="Candidate .sv file"),
+    as_json: bool = typer.Option(False, "--json", help="Emit a deterministic JSON report"),
 ) -> None:
-    """Lint and simulate one candidate against a task."""
+    """Lint and simulate one candidate against a task.
+
+    A missing or broken candidate is a *classified result*, not a crash: the
+    command exits 1 and reports the stage from the failure taxonomy.
+    """
     task = get(task_id)
     lint_result = run_lint(rtl, task.timeout_s)
     sim_result = run_check(rtl, task)
 
+    if as_json:
+        payload = {
+            "task_id": task.id,
+            "lint": {
+                "ok": lint_result.ok,
+                "stage": lint_result.stage,
+                "log": lint_result.tail(2000),
+            },
+            "sim": {
+                "ok": sim_result.ok,
+                "stage": sim_result.stage,
+                "cached": sim_result.cached,
+                "log": sim_result.tail(2000),
+            },
+        }
+        typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+        if not sim_result.ok:
+            raise typer.Exit(code=1)
+        return
+
+    cached = " (cached)" if sim_result.cached else ""
     console.print(f"lint: [bold]{lint_result.stage}[/bold] ok={lint_result.ok}")
     console.print(
         f"sim : [bold]{sim_result.stage}[/bold] ok={sim_result.ok} "
-        f"({sim_result.duration_s:.2f}s)"
+        f"({sim_result.duration_s:.2f}s){cached}"
     )
     if not sim_result.ok:
         console.print(sim_result.tail())
@@ -112,6 +139,9 @@ def eval_cmd(
 
     if out is not None:
         report = {
+            "schema": "srl-eval-v1",
+            "k": list(ks),
+            "tools": tool_versions(),
             "summary": summary,
             "tasks": [
                 {
@@ -123,7 +153,7 @@ def eval_cmd(
                 for score in scores
             ],
         }
-        out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        out.write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
         console.print(f"wrote {out}")
 
 

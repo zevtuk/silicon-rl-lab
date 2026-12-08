@@ -21,3 +21,7 @@ samples/
 *.sby/
 job_*/
 job/
+
+# Harness cache (set SRL_CACHE_DIR=.srl-cache to keep it local)
+.srl-cache/
+
