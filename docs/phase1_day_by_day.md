@@ -84,6 +84,12 @@ wall-clock normalization, fuzz suite in `scripts/fuzz_harness.py` and
 
 Do not tune the prompt between conditions. That is the most common way to fool yourself.
 
+**Status:** complete — `docs/lab1_baseline.md`. Qwen2.5-Coder-1.5B, 10 tasks × 20
+samples: T=0.2 pass@1 0.085 / pass@5 0.204; T=0.8 pass@1 0.055 / pass@5 0.225.
+Failure analysis started: 66% compile (mostly invented clocks/ports), 25% behavioral
+asserts. The adder is the only well-solved task (12/20 at T=0.2); eight of ten tasks
+have zero solves at that temperature.
+
 ### Day 5 — Error analysis and write-up
 
 | Time | Work |
@@ -95,6 +101,9 @@ Do not tune the prompt between conditions. That is the most common way to fool y
 | 17:00–18:00 | Update README, tag `v0.2`, push |
 
 **Done when:** the post is public and the repo reproduces the headline number.
+
+**Status:** in progress — the stage distribution and compile-failure buckets are in
+`docs/lab1_baseline.md`; next is the 50-sample read and three task-design fixes.
 
 ---
 
