@@ -6,6 +6,10 @@
 **Runs:** `runs/qwen1.5b-t0.2`, `runs/qwen1.5b-t0.8` (gitignored; `report.json` is local)
 **Concepts:** [`docs/concepts/baseline.md`](concepts/baseline.md)
 
+> **Historical measurement.** The [Day 5 audit](lab1_audit.md) found five false
+> passes in these 400 samples. The tables below preserve the Day 4 verifier at
+> `e01c4cd`. Use the audit for the corrected results.
+
 ## 1. Question
 
 How often does a small code model produce RTL that passes a hidden testbench, and
@@ -65,7 +69,7 @@ overlap heavily. Higher temperature did not improve single-sample accuracy; it
 slightly improved pass@5 (more diversity, lower per-sample precision), but the
 difference is well inside the noise of a ten-task suite.
 
-The suite is far from saturated: at T=0.2, eight of ten tasks have **zero** solves.
+The suite is far from saturated: at T=0.2, seven of ten tasks have **zero** solves.
 The adder accounts for 12 of the 17 solves; the FIFO and traffic-light tasks account
 for the other 5. Those are the only tasks with any signal at this model size.
 
@@ -99,7 +103,7 @@ not exclusive):
 
 | bucket | T=0.2 | T=0.8 |
 |---|---:|---:|
-| invented port (`Unable to bind wire/reg/memory`) | 69 | 38 |
+| unbound name (`Unable to bind wire/reg/memory`) | 69 | 38 |
 | syntax error | 37 | 42 |
 | mixed continuous/procedural driver | 19 | 27 |
 | invalid l-value | 2 | 7 |
@@ -111,7 +115,7 @@ not exclusive):
 Truncation is minor: 3 of 132 compile failures at T=0.2 lack a final `endmodule`;
 none at T=0.8. The syntax errors are mostly malformed code, not a token-budget cut.
 
-### 4.1 Invented ports: the model's strongest prior is "hardware has a clock"
+### 4.1 Undeclared clocks on combinational modules
 
 `rtl-005-alu` is explicitly combinational: the spec says "Implement a combinational
 8-bit ALU," "All outputs combinational," and the port list is `a, b, op, y, zero`.
@@ -138,10 +142,10 @@ The compiler says exactly what is wrong:
 error: Unable to bind wire/reg/memory `clk' in `tb.dut'
 ```
 
-The same pattern appears in the priority encoder (18/20 compile failures at T=0.2),
-the shifter (20/20), and the stack (20/20). The model is not failing to write
-Verilog; it is failing to read the interface. Its prior — "a hardware module is
-clocked" — overrides the spec's port table and the word "combinational."
+Undeclared clock or reset names also appear in the priority encoder and shifter.
+The compiler's unbound-name bucket includes internal identifiers such as `DEPTH`
+as well. A learned preference for clocked modules is one hypothesis for the
+combinational failures.
 
 This is the most valuable failure for the project: it is learnable, it is cheap to
 detect, and it is exactly the kind of spec-following behavior an RL environment
@@ -184,12 +188,12 @@ which is the expected trade: more samples get far enough to be wrong at runtime.
 
 Two timeouts at T=0.8, both genuine:
 
-- `prio8`: `idx = $bits(in); while (~in[idx]) idx--;` with a one-bit `idx` — the
-  index is out of range, the loop condition is unknown, and the simulation spins.
-- `seqdet`: `always @(*) count = count + 1;` — a combinational loop; `count` both
-  reads and writes itself, so the delta cycle never settles.
+- `prio8` assigns `$bits(in)` (8) to a one-bit `idx`, truncating it to zero.
+  With `in = 4`, decrementing toggles between 0 and 1. Neither bit is set.
+- `seqdet` updates `count` combinationally. Its low bits feed back through
+  `detect_count`, allowing the count to cycle repeatedly at the same simulation time.
 
-Both are caught by the one-second simulation timeout. The harness does not hang.
+Both tasks set a 20-second timeout for the simulation stage.
 
 Both `run-fail` cases use `$min`, a system function that is not synthesizable:
 
@@ -252,11 +256,11 @@ uniformly, not a per-task patch.
 `src/srl/tasks/schema.py` reads only `spec.md` and interpolates the top-module name.
 `reference` and `testbench` are separate fields and are never read by the prompt.
 
-**The specs are intentionally complete.** Some specs state the behavior exactly
+**Spec detail varies.** Some specs state the behavior exactly
 (the adder's `{cout,sum}=a+b+cin`, the ALU's operation table). That is task design:
-the model is asked to translate a complete specification into RTL, not to guess an
-underspecified behavior. It is not test leakage, and the suite is clearly not
-saturated (eight of ten tasks have zero solves at T=0.2).
+the intended task is to translate a specification into RTL. Day 5 clarified the
+FIFO read timing after finding an ambiguity. It is not test leakage, and the suite is clearly not
+saturated (seven of ten tasks have zero solves at T=0.2).
 
 **The testbench is hidden.** The model never sees the test vectors. It sees only the
 port table and the behavioral description.
@@ -289,6 +293,10 @@ tool versions and per-task counts.
   `endmodule`; raising `max_new_tokens` would remove that confound, at a runtime cost.
 
 ## 8. Reproduce
+
+Use a checkout of `e01c4cd` for the original prompts and testbenches. Use a fresh
+output directory if these samples already exist. The current suite has a revised
+FIFO spec and stronger behavioral checks.
 
 ```bash
 cd ~/silicon-rl-lab
