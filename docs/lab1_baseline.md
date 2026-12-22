@@ -4,6 +4,7 @@
 **Model:** `Qwen/Qwen2.5-Coder-1.5B-Instruct` (fp16, no quantization)
 **Suite:** 10 RTL tasks, `tasks/rtl/rtl-001-adder` … `rtl-010-stack`
 **Runs:** `runs/qwen1.5b-t0.2`, `runs/qwen1.5b-t0.8` (gitignored; `report.json` is local)
+**Concepts:** [`docs/concepts/baseline.md`](concepts/baseline.md)
 
 ## 1. Question
 
