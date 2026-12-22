@@ -9,7 +9,7 @@ Write something every day. A lab without a write-up is invisible.
 
 **Definition of done for Phase 1**
 
-- [x] 10 RTL tasks with self-checking testbenches, plus 10 mutants that fail
+- [x] 10 RTL tasks with self-checking testbenches, plus 20 mutants that trigger assertions
 - [ ] `srl eval` produces pass@k with `n`, `k`, model, temperature, tool versions
 - [ ] One agent loop with tools, traces, and a 4-condition ablation
 - [ ] Two public write-ups (Lab 1 and Lab 2)
@@ -88,7 +88,7 @@ Do not tune the prompt between conditions. That is the most common way to fool y
 `docs/concepts/baseline.md`. Qwen2.5-Coder-1.5B, 10 tasks × 20
 samples: T=0.2 pass@1 0.085 / pass@5 0.204; T=0.8 pass@1 0.055 / pass@5 0.225.
 Failure analysis started: 66% compile (mostly invented clocks/ports), 25% behavioral
-asserts. The adder is the only well-solved task (12/20 at T=0.2); eight of ten tasks
+asserts. The adder is the only well-solved task (12/20 at T=0.2); seven of ten tasks
 have zero solves at that temperature.
 
 ### Day 5 — Error analysis and write-up
@@ -103,8 +103,9 @@ have zero solves at that temperature.
 
 **Done when:** the post is public and the repo reproduces the headline number.
 
-**Status:** in progress — the stage distribution and compile-failure buckets are in
-`docs/lab1_baseline.md`; next is the 50-sample read and three task-design fixes.
+**Audit results.** The [Day 5 write-up](lab1_audit.md) links 50 reviewed
+failures and the replay of all 400 samples. Five false passes were removed.
+The revised suite catches all 20 mutants and passes all ten references.
 
 ---
 

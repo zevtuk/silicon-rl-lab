@@ -11,6 +11,18 @@ This repo is the substrate: task schema, EDA runners, pass@k evaluation, and the
 that keep the research honest. The agent loop, formal mutation harness, and timing
 environment are the Week 2–4 builds.
 
+## Lab 1 results
+
+The [Day 4 concept thread](docs/concepts/baseline.md) explains pass@k, the
+task bootstrap and failure stages. The [original baseline](docs/lab1_baseline.md)
+recorded 28 passes in 400 Qwen2.5-Coder-1.5B generations.
+
+The [Day 5 audit](docs/lab1_audit.md) found that three passing FIFOs made
+zero data comparisons and two other designs missed asynchronous reset.
+Replaying the same RTL with the repaired benches gave **15/200 at T=0.2**
+and **8/200 at T=0.8**. The audit includes a [50-sample review](docs/audit/failure_review.md)
+and reproduction commands.
+
 ## Quickstart (WSL2 / Ubuntu 22.04)
 
 ```bash
@@ -49,7 +61,7 @@ srl formal fml-001-arbiter
 | `src/srl/cli.py` | `srl list / prompt / check / eval / formal` |
 | `tasks/rtl/` | RTL generation tasks with self-checking testbenches |
 | `tasks/formal/` | SVA + SymbiYosys tasks |
-| `mutants/` | One behavioral mutant per RTL task; `tests/test_mutants.py` proves each is killed |
+| `mutants/` | 20 behavioral mutants checked by `tests/test_mutants.py` |
 | `docs/` | 6-week plan, task suite, environment design, failure taxonomy, anti-reward-hacking |
 | `scripts/` | Toolchain checks, WSL setup, latency bench, and the Day 3 fuzz harness |
 
@@ -76,9 +88,9 @@ timeout_s: 20
 Testbench contract: drive the DUT, compare against a golden model, print `TEST_PASS`
 and `$finish` on success; call `$fatal(1, ...)` on failure. No delays in DUT code.
 
-Every task also ships one mutant under `mutants/<task-id>/`: a complete module with the
+Every task ships at least one mutant under `mutants/<task-id>/`: a complete module with the
 same ports and one behavioral bug. `tests/test_mutants.py` requires each mutant to fail
-at runtime, not at compile time. See `docs/task_suite.md` for the full suite and latency
+with a testbench assertion. See `docs/task_suite.md` for the full suite and latency
 table.
 
 ## Failure taxonomy and cache
