@@ -57,6 +57,16 @@ module tb;
       bit_in(lfsr[0]);
     end
 
+    // Assert reset from a non-reset output and check before another posedge.
+    bit_in(1); bit_in(0); bit_in(1); bit_in(1);
+    @(negedge clk);
+    rst_n = 0;
+    #1;
+    if (det !== 1'b0) begin
+      errors = errors + 1;
+      $display("FAIL asynchronous reset det=%b", det);
+    end
+
     if (errors == 0) begin
       $display("TEST_PASS");
       $finish;

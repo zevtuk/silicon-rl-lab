@@ -41,9 +41,9 @@ Two distinctions matter:
   is a silent one. Both are failures, but they point at different bugs in the task
   or the candidate.
 - **`compile` vs `run-fail`.** A mutant that fails to compile is not evidence that
-  the testbench has teeth. `tests/test_mutants.py` therefore accepts only
-  `BEHAVIORAL_FAILURES = {"assert", "wrong-output", "run-fail"}`. This is the
-  mutation-coverage rule: kill the mutant with behavior, not with syntax.
+  the testbench checks the intended behavior. The Day 5 audit tightened
+  `tests/test_mutants.py` to require `assert` for every mutant. A simulator crash
+  or missing success marker can no longer count as a successful mutation test.
 
 ## Why `cheat` is a stage, not an exception
 

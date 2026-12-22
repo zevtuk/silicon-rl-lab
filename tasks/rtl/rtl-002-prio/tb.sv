@@ -36,7 +36,7 @@ module tb;
         errors = errors + 1;
         $display("FAIL in=%08b valid=%0d exp=%0d", in, valid, exp_valid);
       end
-      if (exp_valid && (idx !== exp_idx)) begin
+      if (idx !== exp_idx) begin
         errors = errors + 1;
         $display("FAIL in=%08b idx=%0d exp=%0d", in, idx, exp_idx);
       end

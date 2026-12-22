@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from srl.runners.sim import BEHAVIORAL_FAILURES, check
+from srl.runners.sim import check
 from srl.tasks.loader import discover
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +31,8 @@ CASES = _cases()
 )
 def test_mutant_is_killed(task, mutant: Path) -> None:
     result = check(mutant, task)
-    assert result.stage in BEHAVIORAL_FAILURES, (
-        f"{mutant} was not killed by a behavioral failure "
+    assert result.stage == "assert", (
+        f"{mutant} did not trigger a testbench assertion "
         f"(stage={result.stage}) for {task.id}\n{result.log}"
     )
 

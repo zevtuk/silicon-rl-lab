@@ -111,8 +111,15 @@ module tb;
       $display("FAIL full push changed top");
     end
 
-    // Drain.
-    for (i = 0; i < 8; i = i + 1) do_pop();
+    // At full occupancy the write is ignored, but the pop still succeeds.
+    @(negedge clk); push = 1; pop = 1; din = 8'hDD;
+    @(posedge clk);
+    sp = sp - 1;
+    check(model[sp-1]);
+    push = 0; pop = 0;
+
+    // Drain and attempt one extra pop on empty.
+    repeat (8) do_pop();
     check(8'h00);
 
     // Simultaneous push and pop: push wins when not full.
@@ -132,6 +139,7 @@ module tb;
     do_push(8'hAA);
     do_push(8'hBB);
     @(negedge clk); rst_n = 0; sp = 0;
+    check(8'h00);  // Before the next rising edge.
     repeat (2) @(posedge clk);
     @(negedge clk); rst_n = 1;
     check(8'h00);

@@ -59,6 +59,16 @@ module tb;
       step(lfsr[0]);
     end
 
+    // Assert reset from a non-reset output and check before another posedge.
+    if (mbin == 0) step(1);
+    @(negedge clk);
+    rst_n = 0;
+    #1;
+    if (gray !== 4'b0000) begin
+      errors = errors + 1;
+      $display("FAIL asynchronous reset gray=%b", gray);
+    end
+
     if (errors == 0) begin
       $display("TEST_PASS");
       $finish;

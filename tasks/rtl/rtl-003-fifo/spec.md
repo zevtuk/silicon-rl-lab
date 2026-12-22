@@ -24,14 +24,15 @@ Implement a synchronous FIFO with a registered read data output.
 
 ## Behavior
 
-- On a rising edge, if `wr_en && !full`, write `din` into the FIFO.
-- On a rising edge, if `rd_en && !empty`, pop the oldest entry. `dout` updates on the
-  **next** rising edge (registered output).
-- `full` is high when occupancy equals `DEPTH`.
-- `empty` is high when occupancy is zero.
-- Simultaneous read and write is allowed when the FIFO is neither full nor empty.
-- Reset is asynchronous and active low. It clears the pointers and `dout`.
-- When full, writes are ignored. When empty, reads are ignored.
+- Use the occupancy just before each rising edge to decide which requests succeed.
+- Accept a write when `wr_en && !full`. Append `din` to the FIFO.
+- Accept a read when `rd_en && !empty`. Remove the oldest entry. If the read is
+  accepted at edge N, the registered `dout` presents that entry immediately after
+  edge N, before edge N+1. Hold `dout` when no read succeeds.
+- With both requests high, accept both at intermediate occupancy, only the write
+  when empty, and only the read when full.
+- `full` indicates occupancy equal to `DEPTH`. `empty` indicates zero occupancy.
+- Asynchronous active-low reset clears the pointers and `dout`, leaving the FIFO empty.
 
 ## Constraints
 

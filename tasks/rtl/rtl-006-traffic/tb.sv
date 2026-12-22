@@ -102,6 +102,16 @@ module tb;
       step(lfsr[0]);
     end
 
+    // Assert reset from a non-reset output and check before another posedge.
+    step(0); step(0); step(1);
+    @(negedge clk);
+    rst_n = 0;
+    #1;
+    if (lights !== 3'b001) begin
+      errors = errors + 1;
+      $display("FAIL asynchronous reset lights=%b", lights);
+    end
+
     if (errors == 0) begin
       $display("TEST_PASS");
       $finish;

@@ -91,6 +91,16 @@ module tb;
       sample(lfsr[0]);
     end
 
+    // Assert reset from a non-reset output and check before another posedge.
+    repeat (4) sample(1);
+    @(negedge clk);
+    rst_n = 0;
+    #1;
+    if (clean !== 1'b0) begin
+      errors = errors + 1;
+      $display("FAIL asynchronous reset clean=%b", clean);
+    end
+
     if (errors == 0) begin
       $display("TEST_PASS");
       $finish;
